@@ -750,3 +750,18 @@ a.coverage-chip:hover{border-color:var(--aqua);background:var(--foam);transform:
 .expert h2{font-size:clamp(2rem,3.8vw,3.1rem);margin-bottom:16px}
 .reviews-head .section-heading{flex:1;min-width:280px;max-width:640px}
 @media(max-width:860px){.caustics{display:none}.hero-media img{animation:none}}
+
+/* Projects */
+.projects{display:grid;gap:56px}
+.project{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;scroll-margin-top:calc(var(--header-h) + 20px)}
+.project:nth-child(even) .compare-slider{order:2}
+.project .compare-slider{height:520px}
+.project-copy h2{font-size:clamp(1.6rem,2.8vw,2.3rem);margin:2px 0 16px}
+.psr{display:grid;gap:12px;margin-bottom:22px}
+.psr div{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.psr dt{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lagoon);margin-bottom:4px}
+.psr dd{color:var(--text);font-size:.98rem;line-height:1.55;margin:0}
+@media(max-width:960px){.project{grid-template-columns:1fr;gap:20px}.project:nth-child(even) .compare-slider{order:0}.project .compare-slider{height:420px}}
+@media(max-width:640px){.project .compare-slider{height:360px}}
+.hub-card .hc{font-size:1.15rem;letter-spacing:-.015em;line-height:1.2}
+@media(max-width:800px){.inner-hero::before{background-image:var(--hero-img-sm,var(--hero-img))}}

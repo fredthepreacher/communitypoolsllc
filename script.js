@@ -159,7 +159,7 @@
   }
   function confetti(n) {
     if (reduce) return;
-    var c = d.createElement('canvas'); c.className = 'confetti'; d.body.appendChild(c);
+    var c = d.createElement('canvas'); c.className = 'confetti'; c.setAttribute('aria-hidden', 'true'); d.body.appendChild(c);
     var x = c.getContext('2d'), W = c.width = w.innerWidth, H = c.height = w.innerHeight;
     var cols = ['#19b9cc', '#31c7bd', '#8ff0e3', '#ffb33f', '#ff8f3f', '#ffffff', '#0f6384'], ps = [];
     for (var i = 0; i < (n || 140); i++) ps.push({ x: W / 2 + (Math.random() - .5) * 120, y: H * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 6, s: Math.random() * 7 + 4, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: cols[i % cols.length], b: Math.random() < .35 });
