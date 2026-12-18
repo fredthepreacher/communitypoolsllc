@@ -765,3 +765,34 @@ a.coverage-chip:hover{border-color:var(--aqua);background:var(--foam);transform:
 @media(max-width:640px){.project .compare-slider{height:360px}}
 .hub-card .hc{font-size:1.15rem;letter-spacing:-.015em;line-height:1.2}
 @media(max-width:800px){.inner-hero::before{background-image:var(--hero-img-sm,var(--hero-img))}}
+
+/* ─── Phase 1 (Dec 2026): service scope, estimate form, heat pump figure, video-ready blocks ─── */
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.scope-card{padding:22px 24px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.scope-card h3{font-size:1.15rem;margin-bottom:10px;color:var(--ink)}
+.scope-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.scope-card li{position:relative;padding-left:26px;color:var(--text)}
+.scope-card.yes{background:var(--foam);border-color:rgba(25,185,204,.28)}
+.scope-card.yes li::before{content:"✓";position:absolute;left:0;color:var(--lagoon);font-weight:800}
+.scope-card.no li::before{content:"✕";position:absolute;left:0;color:#c2412d;font-weight:800}
+.scope-card a{color:var(--lagoon);text-decoration:underline}
+.estimate-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.estimate-points{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;color:var(--ink);font-weight:600}
+.estimate-points a{color:var(--lagoon);text-decoration:underline}
+.estimate-card{margin-top:14px}
+.hp-figure{margin:28px 0 0;max-width:760px}
+.hp-figure img{width:100%;height:auto;border-radius:var(--r);box-shadow:var(--shadow)}
+.hp-figure figcaption,.cp-video figcaption{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.source-list{padding-left:20px;display:grid;gap:6px;font-size:.95rem}
+.source-list a{color:var(--lagoon);text-decoration:underline}
+.svc-picks .svc-pick:last-child:nth-child(odd){grid-column:1/-1}
+/* Video-ready (unused until real videos exist): <figure class="cp-video" data-video-schema data-name=… data-description=…
+   data-upload-date=… data-thumbnail=… data-embed-url=…><div class="cp-video-frame"><iframe …></iframe></div>
+   <figcaption>…</figcaption><details class="transcript"><summary>Transcript</summary>…</details></figure> */
+.cp-video{margin:24px 0;max-width:860px}
+.cp-video .cp-video-frame{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--ink)}
+.cp-video .cp-video-frame iframe,.cp-video .cp-video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cp-video details.transcript{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--foam)}
+.cp-video details.transcript summary{cursor:pointer;font-weight:700;color:var(--ink)}
+@media (max-width:860px){.scope-grid,.estimate-grid{grid-template-columns:1fr}}
+.process-list + p,.process-list + .callout{margin-top:20px}
