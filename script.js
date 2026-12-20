@@ -1,4 +1,4 @@
-/* Community Pools LLC — site script v3 (2026). No dependencies. */
+/* Community Pools LLC — site script v4 (Dec 2026). No dependencies. */
 (function () {
   'use strict';
   var d = document, w = window, root = d.documentElement;
@@ -6,7 +6,20 @@
   var reduce = w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || d).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
-  function track(name, params) { try { if (typeof w.gtag === 'function') w.gtag('event', name, params || {}); } catch (e) {} }
+  /* Tracking: gtag is only wired to Google on the production host (see CP_TRACKING in <head>).
+     On previews/local, events are logged to the console instead so QA can verify them without sending hits. */
+  var T = w.CP_TRACKING || {};
+  function track(name, params) {
+    try {
+      if (!T.live) { if (w.console) console.info('[CP track]', name, params || {}); return; }
+      if (typeof w.gtag === 'function') w.gtag('event', name, params || {});
+    } catch (e) {}
+  }
+  function adsConversion(label, extra) {
+    if (!label || !T.ads || !T.live || typeof w.gtag !== 'function') return;
+    var p = { send_to: T.ads + '/' + label }; for (var k in extra || {}) p[k] = extra[k];
+    try { w.gtag('event', 'conversion', p); } catch (e) {}
+  }
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
   /* ─── Scroll progress + header state + mobile bar ─────────────────────── */
@@ -199,7 +212,8 @@
         equipment: ['Pool repair diagnosis', 'pool-repair', 'Equipment noises, leaks or a pump that won\'t prime usually get worse (and pricier) with time. A licensed repair diagnosis finds the real cause.'],
         surface: ['Resurfacing estimate', 'pool-resurfacing', 'Rough, stained, chalky or peeling plaster is a sign the finish is near the end of its life. A resurfacing estimate tells you your options and timeline.'],
         leak: ['Leak detection', 'leak-detection', 'Losing more than about 1/4" a day beyond normal evaporation points to a leak. Finding it early protects your deck and shell.'],
-        upkeep: ['Weekly pool service', 'pool-cleaning', 'Your pool sounds healthy. Weekly professional service keeps it that way through Florida\'s heat, rain and pollen seasons.'],
+        cold: ['Electric heat pump estimate', 'heat-pump', 'Want more swim days in the cooler months? An electric heat pump keeps your water at the temperature you choose. We\'ll size one for your pool.'],
+        upkeep: ['Free pool check-up', 'unsure', 'Your pool sounds healthy. If you\'re thinking about upgrades, ask us about heat pumps, efficient pumps or a fresh finish.'],
         unsure: ['Free pool check-up', 'unsure', 'Not sure what\'s going on? Tell us what you\'re seeing and we\'ll recommend the right next step. No pressure.']
       };
       var m = map[need] || map.unsure;
@@ -275,7 +289,7 @@
       if (bad) { e.preventDefault(); var st = bad.closest('.fstep'); if (st) go(+st.getAttribute('data-step')); setTimeout(function () { bad.reportValidity(); }, 50); return; }
       var btn = $('[type=submit]', form); if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       var n = $('input[name="name"]', form); if (n) store('cp_name', (n.value || '').split(' ')[0]);
-      track('generate_lead', { form: 'quote' });
+      markLead(form);
     });
     go(1);
   })();
@@ -286,19 +300,39 @@
     form.addEventListener('submit', function () {
       var btn = $('[type=submit]', form); if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
       var n = $('input[name="name"]', form); if (n) store('cp_name', (n.value || '').split(' ')[0]);
-      track('generate_lead', { form: form.getAttribute('name') || 'form' });
+      markLead(form);
     });
   });
+
+  /* Submit = an attempt. The lead is only counted on /thank-you (Netlify redirects there after accepting the post),
+     once per submission: refreshing or opening /thank-you directly never counts. */
+  function markLead(form) {
+    var sv = $('[name="service"]:checked', form) || $('select[name="service"]', form);
+    var info = { form: form.getAttribute('name') || 'form', page: location.pathname, service: sv ? sv.value : '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: Date.now() };
+    store('cp_lead_pending', JSON.stringify(info));
+    track('form_submit', { form_name: info.form, service: info.service, page_path: info.page });
+  }
 
   /* ─── Call / text click tracking ──────────────────────────────────────── */
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="tel:"],a[href^="sms:"]');
-    if (a) track(a.getAttribute('href').indexOf('sms:') === 0 ? 'text_click' : 'phone_click', { location: a.getAttribute('data-loc') || (a.closest('header,footer,.mobile-bar,section') || {}).className || '' });
+    if (!a) return;
+    var sms = a.getAttribute('href').indexOf('sms:') === 0;
+    var where = a.getAttribute('data-loc') || (a.closest('header,footer,.mobile-bar,section') || {}).className || '';
+    /* A click on the number, not a confirmed call. Real call tracking needs a Google forwarding number (Ads call assets/call reporting). */
+    track(sms ? 'text_click' : 'phone_click', { location: where, page_path: location.pathname });
+    if (!sms) adsConversion(T.callClickLabel, {});
   });
 
   /* ─── Thank-you page ──────────────────────────────────────────────────── */
   (function () {
     var ty = $('[data-thankyou]'); if (!ty) return;
+    var lead = null; try { lead = JSON.parse(store('cp_lead_pending') || 'null'); } catch (x) {}
+    if (lead && lead.t && Date.now() - lead.t < 60 * 60 * 1000) {
+      try { sessionStorage.removeItem('cp_lead_pending'); } catch (x) {}
+      track('generate_lead', { form_name: lead.form, service: lead.service, page_path: lead.page });
+      adsConversion(T.leadLabel, { transaction_id: lead.id });
+    }
     var nm = store('cp_name'), h = $('.ty-heading', ty);
     if (nm && h && /^[\w'\- ]{1,30}$/.test(nm)) h.textContent = 'Thank you, ' + nm + '!';
     setTimeout(function () { confetti(180); }, 450);
