@@ -27,16 +27,11 @@
 <meta name="geo.placename" content="Port Charlotte" />
 <meta name="geo.position" content="26.9859;-82.0914" />
 <meta name="ICBM" content="26.9859, -82.0914" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@1&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@1&display=swap" /></noscript>
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="/styles.css?v=5" />
-<link rel="preload" as="image" href="/assets/img/screened-lanai-pool-spa-720.webp" media="(max-width: 800px)" fetchpriority="high" />
-<link rel="preload" as="image" href="/assets/img/screened-lanai-pool-spa-1400.webp" media="(min-width: 801px)" fetchpriority="high" />
+<link rel="stylesheet" href="/styles.css?v=6" />
+<link rel="preload" as="image" type="image/avif" href="/assets/img/screened-lanai-pool-spa-m.avif" media="(max-width: 800px)" fetchpriority="high" />
+<link rel="preload" as="image" type="image/avif" href="/assets/img/screened-lanai-pool-spa-1400.avif" media="(min-width: 801px)" fetchpriority="high" />
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -500,7 +495,7 @@
 <!-- ═══ HERO ═══ -->
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero-media">
-    <img src="/assets/img/screened-lanai-pool-spa-1400.webp" srcset="/assets/img/screened-lanai-pool-spa-720.webp 720w, /assets/img/screened-lanai-pool-spa-1400.webp 1196w" sizes="100vw" width="1196" height="896" alt="Sparkling screened-lanai pool and spa in Southwest Florida" fetchpriority="high" decoding="async" />
+    <picture class="cp-hero"><source type="image/avif" media="(max-width: 800px)" srcset="/assets/img/screened-lanai-pool-spa-m.avif" /><source type="image/webp" media="(max-width: 800px)" srcset="/assets/img/screened-lanai-pool-spa-m.webp" /><source type="image/avif" srcset="/assets/img/screened-lanai-pool-spa-1400.avif" /><img src="/assets/img/screened-lanai-pool-spa-1400.webp" width="1196" height="896" alt="Sparkling screened-lanai pool and spa in Southwest Florida" fetchpriority="high" decoding="async" /></picture>
   </div>
   <svg class="caustics" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 800 600">
     <filter id="cst"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="2" seed="4"></feTurbulence><feColorMatrix values="0 0 0 0 .56  0 0 0 0 .94  0 0 0 0 .9  0 0 0 9 -4"/></filter>
@@ -591,14 +586,14 @@
     </div>
     <div class="bento">
       <a class="tile feature reveal" href="/services/pool-heater-installation">
-        <img src="/assets/img/equipment-pad-after-upgrade-720.webp" srcset="/assets/img/equipment-pad-after-upgrade-720.webp 720w, /assets/img/equipment-pad-after-upgrade-1400.webp 800w" sizes="(max-width:960px) 100vw, 50vw" width="720" height="332" alt="Pool equipment pad with an electric heat pump, cartridge filter and pool pump" loading="lazy" decoding="async" />
+        <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/equipment-pad-after-upgrade-720.avif 720w, /assets/img/equipment-pad-after-upgrade-1400.avif 800w" sizes="(max-width: 960px) calc(100vw - 2rem), 50vw" /><img srcset="/assets/img/equipment-pad-after-upgrade-720.webp 720w, /assets/img/equipment-pad-after-upgrade-1400.webp 800w" sizes="(max-width: 960px) calc(100vw - 2rem), 50vw" src="/assets/img/equipment-pad-after-upgrade-720.webp" width="720" height="332" alt="Pool equipment pad with an electric heat pump, cartridge filter and pool pump" loading="lazy" decoding="async" /></picture>
         <span class="tag">Warmer winter swims</span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         <h3>Electric Pool Heat Pumps</h3>
         <p>New heat pumps sized for your pool, and replacement of aging units. Licensed installation and a written estimate first. No gas heaters or heater repairs.</p>
       </a>
       <a class="tile feature reveal" data-d="1" href="/services/pool-resurfacing">
-        <img src="/assets/img/pool-resurfacing-after-720.webp" srcset="/assets/img/pool-resurfacing-after-720.webp 720w, /assets/img/pool-resurfacing-after-1400.webp 1200w" sizes="(max-width:960px) 100vw, 50vw" width="720" height="960" alt="Freshly resurfaced pool with a new blue interior finish" loading="lazy" decoding="async" />
+        <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-resurfacing-after-720.avif 720w, /assets/img/pool-resurfacing-after-960.avif 960w, /assets/img/pool-resurfacing-after-1400.avif 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 50vw" /><img srcset="/assets/img/pool-resurfacing-after-720.webp 720w, /assets/img/pool-resurfacing-after-1400.webp 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 50vw" src="/assets/img/pool-resurfacing-after-720.webp" width="720" height="960" alt="Freshly resurfaced pool with a new blue interior finish" loading="lazy" decoding="async" /></picture>
         <span class="tag">Big transformations</span>
         <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
         <h3>Pool Resurfacing</h3>
@@ -659,8 +654,8 @@
       <div class="ba-panel" role="tabpanel" id="p-res" aria-labelledby="t-res">
         <div class="ba-stage">
           <div class="compare-slider" data-compare data-name="resurfacing">
-            <img class="compare-after" src="/assets/img/pool-resurfacing-after-1400.webp" alt="After: pool resurfaced with a smooth new interior finish" loading="lazy" decoding="async" />
-            <div class="compare-before-wrap"><img class="compare-before" src="/assets/img/pool-resurfacing-before-1400.webp" alt="Before: drained pool with worn, rough shell" loading="lazy" decoding="async" /></div>
+            <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-resurfacing-after-720.avif 720w, /assets/img/pool-resurfacing-after-960.avif 960w, /assets/img/pool-resurfacing-after-1400.avif 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-resurfacing-after-720.webp 720w, /assets/img/pool-resurfacing-after-1400.webp 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-after" src="/assets/img/pool-resurfacing-after-1400.webp" alt="After: pool resurfaced with a smooth new interior finish" loading="lazy" decoding="async" /></picture>
+            <div class="compare-before-wrap"><picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-resurfacing-before-720.avif 720w, /assets/img/pool-resurfacing-before-960.avif 960w, /assets/img/pool-resurfacing-before-1400.avif 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-resurfacing-before-720.webp 720w, /assets/img/pool-resurfacing-before-1400.webp 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-before" src="/assets/img/pool-resurfacing-before-1400.webp" alt="Before: drained pool with worn, rough shell" loading="lazy" decoding="async" /></picture></div>
             <div class="compare-label before-label">Before</div><div class="compare-label after-label">After</div>
             <div class="compare-handle"><span>⇆</span></div>
             <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: pool resurfacing" />
@@ -677,8 +672,8 @@
       <div class="ba-panel" role="tabpanel" id="p-green" aria-labelledby="t-green" hidden>
         <div class="ba-stage">
           <div class="compare-slider" data-compare data-name="green-pool">
-            <img class="compare-after" src="/assets/img/green-pool-after-crystal-clear-1400.webp" alt="After: crystal-clear blue pool water following green pool recovery" loading="lazy" decoding="async" />
-            <div class="compare-before-wrap"><img class="compare-before" src="/assets/img/green-pool-before-algae-1400.webp" alt="Before: green, algae-filled pool" loading="lazy" decoding="async" /></div>
+            <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/green-pool-after-crystal-clear-720.avif 677w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/green-pool-after-crystal-clear-720.webp 677w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-after" src="/assets/img/green-pool-after-crystal-clear-1400.webp" alt="After: crystal-clear blue pool water following green pool recovery" loading="lazy" decoding="async" /></picture>
+            <div class="compare-before-wrap"><picture class="cp-pic"><source type="image/avif" srcset="/assets/img/green-pool-before-algae-720.avif 675w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/green-pool-before-algae-720.webp 675w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-before" src="/assets/img/green-pool-before-algae-1400.webp" alt="Before: green, algae-filled pool" loading="lazy" decoding="async" /></picture></div>
             <div class="compare-label before-label">Before</div><div class="compare-label after-label">After</div>
             <div class="compare-handle"><span>⇆</span></div>
             <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: green pool recovery" />
@@ -695,8 +690,8 @@
       <div class="ba-panel" role="tabpanel" id="p-deck" aria-labelledby="t-deck" hidden>
         <div class="ba-stage">
           <div class="compare-slider" data-compare data-name="deck">
-            <img class="compare-after" src="/assets/img/pool-deck-after-travertine-pavers-1400.webp" alt="After: new travertine paver pool deck" loading="lazy" decoding="async" />
-            <div class="compare-before-wrap"><img class="compare-before" src="/assets/img/pool-deck-before-cracked-concrete-1400.webp" alt="Before: cracked, weathered concrete pool deck" loading="lazy" decoding="async" /></div>
+            <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-deck-after-travertine-pavers-720.avif 720w, /assets/img/pool-deck-after-travertine-pavers-1400.avif 739w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-deck-after-travertine-pavers-720.webp 720w, /assets/img/pool-deck-after-travertine-pavers-1400.webp 739w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-after" src="/assets/img/pool-deck-after-travertine-pavers-1400.webp" alt="After: new travertine paver pool deck" loading="lazy" decoding="async" /></picture>
+            <div class="compare-before-wrap"><picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-deck-before-cracked-concrete-720.avif 720w, /assets/img/pool-deck-before-cracked-concrete-1400.avif 768w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-deck-before-cracked-concrete-720.webp 720w, /assets/img/pool-deck-before-cracked-concrete-1400.webp 768w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-before" src="/assets/img/pool-deck-before-cracked-concrete-1400.webp" alt="Before: cracked, weathered concrete pool deck" loading="lazy" decoding="async" /></picture></div>
             <div class="compare-label before-label">Before</div><div class="compare-label after-label">After</div>
             <div class="compare-handle"><span>⇆</span></div>
             <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: pool deck" />
@@ -713,8 +708,8 @@
       <div class="ba-panel" role="tabpanel" id="p-reno" aria-labelledby="t-reno" hidden>
         <div class="ba-stage">
           <div class="compare-slider" data-compare data-name="renovation">
-            <img class="compare-after" src="/assets/img/pool-renovation-after-travertine-1400.webp" alt="After: renovated pool with travertine deck and blue waterline tile" loading="lazy" decoding="async" />
-            <div class="compare-before-wrap"><img class="compare-before" src="/assets/img/pool-renovation-before-1400.webp" alt="Before: pool with original concrete deck" loading="lazy" decoding="async" /></div>
+            <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-renovation-after-travertine-720.avif 720w, /assets/img/pool-renovation-after-travertine-1400.avif 768w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-renovation-after-travertine-720.webp 720w, /assets/img/pool-renovation-after-travertine-1400.webp 768w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-after" src="/assets/img/pool-renovation-after-travertine-1400.webp" alt="After: renovated pool with travertine deck and blue waterline tile" loading="lazy" decoding="async" /></picture>
+            <div class="compare-before-wrap"><picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-renovation-before-720.avif 720w, /assets/img/pool-renovation-before-1400.avif 768w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-renovation-before-720.webp 720w, /assets/img/pool-renovation-before-1400.webp 768w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-before" src="/assets/img/pool-renovation-before-1400.webp" alt="Before: pool with original concrete deck" loading="lazy" decoding="async" /></picture></div>
             <div class="compare-label before-label">Before</div><div class="compare-label after-label">After</div>
             <div class="compare-handle"><span>⇆</span></div>
             <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: pool renovation" />
@@ -731,8 +726,8 @@
       <div class="ba-panel" role="tabpanel" id="p-equip" aria-labelledby="t-equip" hidden>
         <div class="ba-stage">
           <div class="compare-slider" data-compare data-name="equipment">
-            <img class="compare-after" src="/assets/img/equipment-pad-after-upgrade-1400.webp" alt="After: clean, organized pool equipment pad with new plumbing" loading="lazy" decoding="async" />
-            <div class="compare-before-wrap"><img class="compare-before" src="/assets/img/equipment-pad-before-1400.webp" alt="Before: aging pool equipment pad" loading="lazy" decoding="async" /></div>
+            <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/equipment-pad-after-upgrade-720.avif 720w, /assets/img/equipment-pad-after-upgrade-1400.avif 800w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/equipment-pad-after-upgrade-720.webp 720w, /assets/img/equipment-pad-after-upgrade-1400.webp 800w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-after" src="/assets/img/equipment-pad-after-upgrade-1400.webp" alt="After: clean, organized pool equipment pad with new plumbing" loading="lazy" decoding="async" /></picture>
+            <div class="compare-before-wrap"><picture class="cp-pic"><source type="image/avif" srcset="/assets/img/equipment-pad-before-720.avif 720w, /assets/img/equipment-pad-before-960.avif 960w, /assets/img/equipment-pad-before-1400.avif 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/equipment-pad-before-720.webp 720w, /assets/img/equipment-pad-before-1400.webp 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-before" src="/assets/img/equipment-pad-before-1400.webp" alt="Before: aging pool equipment pad" loading="lazy" decoding="async" /></picture></div>
             <div class="compare-label before-label">Before</div><div class="compare-label after-label">After</div>
             <div class="compare-handle"><span>⇆</span></div>
             <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: equipment pad" />
@@ -749,8 +744,8 @@
       <div class="ba-panel" role="tabpanel" id="p-walk" aria-labelledby="t-walk" hidden>
         <div class="ba-stage">
           <div class="compare-slider" data-compare data-name="walkway">
-            <img class="compare-after" src="/assets/img/walkway-after-pavers-1400.webp" alt="After: new paver walkway installation" loading="lazy" decoding="async" />
-            <div class="compare-before-wrap"><img class="compare-before" src="/assets/img/walkway-before-1400.webp" alt="Before: grass and dirt path along waterfront yard" loading="lazy" decoding="async" /></div>
+            <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/walkway-after-pavers-720.avif 720w, /assets/img/walkway-after-pavers-960.avif 960w, /assets/img/walkway-after-pavers-1400.avif 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/walkway-after-pavers-720.webp 720w, /assets/img/walkway-after-pavers-1400.webp 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-after" src="/assets/img/walkway-after-pavers-1400.webp" alt="After: new paver walkway installation" loading="lazy" decoding="async" /></picture>
+            <div class="compare-before-wrap"><picture class="cp-pic"><source type="image/avif" srcset="/assets/img/walkway-before-720.avif 720w, /assets/img/walkway-before-960.avif 960w, /assets/img/walkway-before-1400.avif 1179w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/walkway-before-720.webp 720w, /assets/img/walkway-before-1400.webp 1179w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-before" src="/assets/img/walkway-before-1400.webp" alt="Before: grass and dirt path along waterfront yard" loading="lazy" decoding="async" /></picture></div>
             <div class="compare-label before-label">Before</div><div class="compare-label after-label">After</div>
             <div class="compare-handle"><span>⇆</span></div>
             <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: walkway" />
@@ -844,7 +839,7 @@
 <section class="section bg-sand" id="about" aria-labelledby="about-h">
   <div class="wrap expert">
     <div class="expert-visual reveal">
-      <img src="/assets/img/pool-deck-after-travertine-pavers-720.webp" width="720" height="1559" alt="Finished travertine pool deck and screened lanai completed by Community Pools LLC" loading="lazy" decoding="async" />
+      <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-deck-after-travertine-pavers-720.avif 720w, /assets/img/pool-deck-after-travertine-pavers-1400.avif 739w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-deck-after-travertine-pavers-720.webp 720w, /assets/img/pool-deck-after-travertine-pavers-1400.webp 739w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" src="/assets/img/pool-deck-after-travertine-pavers-720.webp" width="720" height="1559" alt="Finished travertine pool deck and screened lanai completed by Community Pools LLC" loading="lazy" decoding="async" /></picture>
       <div class="expert-card">
         <strong>Mike</strong>
         <span>Owner, Community Pools LLC · Company license: Florida Certified Pool/Spa Contractor CPC1459841</span>
@@ -1093,6 +1088,6 @@
   <a class="q" href="/#quote">Free Quote</a>
 </nav>
 <!-- /cp:footer -->
-<script src="/script.js?v=5" defer></script>
+<script src="/script.js?v=6" defer></script>
 </body>
 </html>

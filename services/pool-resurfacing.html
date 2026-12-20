@@ -27,14 +27,9 @@
 <meta name="geo.placename" content="Port Charlotte" />
 <meta name="geo.position" content="26.9859;-82.0914" />
 <meta name="ICBM" content="26.9859, -82.0914" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@1&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@1&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&family=Instrument+Serif:ital@1&display=swap" /></noscript>
 <link rel="icon" href="/assets/favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-<link rel="stylesheet" href="/styles.css?v=5" />
+<link rel="stylesheet" href="/styles.css?v=6" />
 <link rel="preload" as="image" href="/assets/img/hero/pool-resurfacing-after-720.webp" media="(max-width: 800px)" fetchpriority="high" />
 <link rel="preload" as="image" href="/assets/img/hero/pool-resurfacing-after-1400.webp" media="(min-width: 801px)" fetchpriority="high" />
 <script type="application/ld+json">
@@ -587,8 +582,8 @@
       <p>Drag the handle to compare.</p>
     </div>
     <div class="compare-slider" data-compare data-name="resurfacing-page" style="max-width:760px">
-      <img class="compare-after" src="/assets/img/pool-resurfacing-after-1400.webp" alt="After: pool resurfaced with a smooth new interior finish" loading="lazy" decoding="async" />
-      <div class="compare-before-wrap"><img class="compare-before" src="/assets/img/pool-resurfacing-before-1400.webp" alt="Before: drained pool with a worn, rough shell" loading="lazy" decoding="async" /></div>
+      <picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-resurfacing-after-720.avif 720w, /assets/img/pool-resurfacing-after-960.avif 960w, /assets/img/pool-resurfacing-after-1400.avif 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-resurfacing-after-720.webp 720w, /assets/img/pool-resurfacing-after-1400.webp 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-after" src="/assets/img/pool-resurfacing-after-1400.webp" alt="After: pool resurfaced with a smooth new interior finish" loading="lazy" decoding="async" /></picture>
+      <div class="compare-before-wrap"><picture class="cp-pic"><source type="image/avif" srcset="/assets/img/pool-resurfacing-before-720.avif 720w, /assets/img/pool-resurfacing-before-960.avif 960w, /assets/img/pool-resurfacing-before-1400.avif 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" /><img srcset="/assets/img/pool-resurfacing-before-720.webp 720w, /assets/img/pool-resurfacing-before-1400.webp 1200w" sizes="(max-width: 960px) calc(100vw - 2rem), 760px" class="compare-before" src="/assets/img/pool-resurfacing-before-1400.webp" alt="Before: drained pool with a worn, rough shell" loading="lazy" decoding="async" /></picture></div>
       <div class="compare-label before-label">Before</div><div class="compare-label after-label">After</div>
       <div class="compare-handle"><span>⇆</span></div>
       <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after pool resurfacing" />
@@ -719,6 +714,6 @@
   <a class="q" href="#estimate">Free Quote</a>
 </nav>
 <!-- /cp:footer -->
-<script src="/script.js?v=5" defer></script>
+<script src="/script.js?v=6" defer></script>
 </body>
 </html>
