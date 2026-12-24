@@ -1,4 +1,4 @@
-/* Community Pools LLC — site script v4 (Dec 2026). No dependencies. */
+/* Community Pools LLC — site script v5 (Dec 2026). No dependencies. */
 (function () {
   'use strict';
   var d = document, w = window, root = d.documentElement;
@@ -287,31 +287,80 @@
     form.addEventListener('submit', function (e) {
       var bad = $$('[required]', form).filter(function (i) { return !i.checkValidity(); })[0];
       if (bad) { e.preventDefault(); var st = bad.closest('.fstep'); if (st) go(+st.getAttribute('data-step')); setTimeout(function () { bad.reportValidity(); }, 50); return; }
-      var btn = $('[type=submit]', form); if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-      var n = $('input[name="name"]', form); if (n) store('cp_name', (n.value || '').split(' ')[0]);
-      markLead(form);
+      sendLead(form, e);
     });
+    form._cpBound = 1;
     go(1);
   })();
 
-  /* Landing-page + any other Netlify forms */
-  $$('form[data-netlify]').forEach(function (form) {
-    if (form.id === 'quote-form') return;
-    form.addEventListener('submit', function () {
-      var btn = $('[type=submit]', form); if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
-      var n = $('input[name="name"]', form); if (n) store('cp_name', (n.value || '').split(' ')[0]);
-      markLead(form);
-    });
+/* cp:lead-tracking v5 */
+  /* Landing-page + other Netlify forms. Netlify removes data-netlify from published pages, so a form is also
+     recognised by its hidden form-name input or a known form name. Each form is bound once. */
+  var LEAD_FORMS = ['quote', 'estimate', 'lp-quote', 'lp-resurfacing-quote'];
+  function formName(form) {
+    var h = form.querySelector('input[name="form-name"]');
+    return (h && h.value) || form.getAttribute('name') || 'form';
+  }
+  $$('form').forEach(function (form) {
+    if (form._cpBound || form.id === 'quote-form') return;
+    if (!form.hasAttribute('data-netlify') && !form.querySelector('input[name="form-name"]') && LEAD_FORMS.indexOf(form.getAttribute('name')) < 0) return;
+    form._cpBound = 1;
+    form.addEventListener('submit', function (e) { sendLead(form, e); });
   });
 
-  /* Submit = an attempt. The lead is only counted on /thank-you (Netlify redirects there after accepting the post),
-     once per submission: refreshing or opening /thank-you directly never counts. */
-  function markLead(form) {
+  function leadInfo(form) {
     var sv = $('[name="service"]:checked', form) || $('select[name="service"]', form);
-    var info = { form: form.getAttribute('name') || 'form', page: location.pathname, service: sv ? sv.value : '', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: Date.now() };
-    store('cp_lead_pending', JSON.stringify(info));
-    track('form_submit', { form_name: info.form, service: info.service, page_path: info.page });
+    /* one id per submission: kept across retries of the same submission, cleared after it succeeds */
+    if (!form._cpTxn) form._cpTxn = 'cp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    return { id: form._cpTxn, form: formName(form), service: sv ? sv.value : '', page: location.pathname };
   }
+  function formError(form, show) {
+    var el = $('.cp-form-error', form);
+    if (!show) { if (el) el.hidden = true; return; }
+    if (!el) {
+      el = d.createElement('p'); el.className = 'cp-form-error'; el.setAttribute('role', 'alert');
+      el.style.cssText = 'background:#fff4f2;color:#8a1c1c;border:1px solid #f3c2bb;border-radius:10px;padding:.7em 1em;margin:.8em 0;font-weight:600;line-height:1.4';
+      el.innerHTML = 'Sorry, your request didn\u2019t go through. Please check your connection and try again, or call <a href="tel:+19412587529" style="color:inherit">(941) 258-7529</a>.';
+      var btn = $('[type=submit]', form);
+      if (btn && btn.parentNode) btn.parentNode.insertBefore(el, btn); else form.appendChild(el);
+    }
+    el.hidden = false;
+  }
+  /* Send to Netlify in the background. Only a 2xx answer counts: then /thank-you records the lead once. */
+  function sendLead(form, e) {
+    var info = leadInfo(form);
+    var n = $('input[name="name"]', form); if (n) store('cp_name', (n.value || '').split(' ')[0]);
+    track('form_submit', { form_name: info.form, service: info.service, page_path: info.page });
+    if (!w.fetch || !w.FormData || !w.URLSearchParams) return; /* native POST, as before; not counted */
+    e.preventDefault();
+    if (form._cpSending) return; /* no double POST */
+    form._cpSending = 1;
+    var btn = $('[type=submit]', form);
+    if (btn) { if (!btn._cpText) btn._cpText = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; }
+    formError(form, false);
+    var fd = new FormData(form);
+    if (!fd.get('form-name')) fd.set('form-name', info.form);
+    var honeypot = !!fd.get('bot-field');
+    var ctl = w.AbortController ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
+    w.fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(fd).toString(), credentials: 'same-origin', signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (!r.ok) throw new Error('http_' + r.status);
+        if (!honeypot) store('cp_lead_confirmed', JSON.stringify({ id: info.id, form: info.form, service: info.service, page: info.page, t: Date.now() }));
+        form._cpTxn = null;
+        w.location.assign(form.getAttribute('action') || '/thank-you');
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        form._cpSending = 0;
+        if (btn) { btn.disabled = false; btn.textContent = btn._cpText; }
+        formError(form, true);
+        track('form_submit_error', { form_name: info.form, page_path: info.page, reason: err && err.name === 'AbortError' ? 'timeout' : String((err && err.message) || 'network').slice(0, 40) });
+      });
+  }
+  /* /cp:lead-tracking */
 
   /* ─── Call / text click tracking ──────────────────────────────────────── */
   d.addEventListener('click', function (e) {
@@ -327,9 +376,13 @@
   /* ─── Thank-you page ──────────────────────────────────────────────────── */
   (function () {
     var ty = $('[data-thankyou]'); if (!ty) return;
-    var lead = null; try { lead = JSON.parse(store('cp_lead_pending') || 'null'); } catch (x) {}
-    if (lead && lead.t && Date.now() - lead.t < 60 * 60 * 1000) {
-      try { sessionStorage.removeItem('cp_lead_pending'); } catch (x) {}
+    /* Counts only a submission whose POST succeeded (sendLead), once. A refresh, a direct visit, an old
+       attempt from the previous script (cp_lead_pending) or a failed POST never counts. */
+    var lead = null; try { lead = JSON.parse(store('cp_lead_confirmed') || 'null'); } catch (x) {}
+    try { sessionStorage.removeItem('cp_lead_confirmed'); sessionStorage.removeItem('cp_lead_pending'); } catch (x) {}
+    var counted = (store('cp_lead_counted') || '').split(',');
+    if (lead && lead.id && lead.t && Date.now() - lead.t < 10 * 60 * 1000 && counted.indexOf(lead.id) < 0) {
+      store('cp_lead_counted', counted.concat(lead.id).slice(-20).join(','));
       track('generate_lead', { form_name: lead.form, service: lead.service, page_path: lead.page });
       adsConversion(T.leadLabel, { transaction_id: lead.id });
     }
