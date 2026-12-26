@@ -808,3 +808,10 @@ picture.cp-pic,.hero-media picture{display:contents}
 .inner-hero::before{background-image:var(--hero-img,none);background-image:image-set(var(--hero-avif,var(--hero-img)) type("image/avif"),var(--hero-img) type("image/webp"))}
 @media(max-width:800px){.inner-hero::before{background-image:var(--hero-img-sm,var(--hero-img));background-image:image-set(var(--hero-avif-sm,var(--hero-img-sm,var(--hero-img))) type("image/avif"),var(--hero-img-sm,var(--hero-img)) type("image/webp"))}}
 /* /cp:phase3 */
+
+/* Authentic pump project: same comparison components, with finished wide view. */
+.pump-compare .compare-after,.pump-compare .compare-before{object-fit:cover;object-position:50% 55%}
+.pump-wide-view{margin:16px 0 22px;border:1px solid rgba(7,32,59,.13);border-radius:var(--r-lg);overflow:hidden;background:var(--foam-2)}
+.pump-wide-view img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain;background:var(--foam-2)}
+.pump-wide-view figcaption{padding:10px 14px;font-size:.85rem;line-height:1.4;color:var(--ink)}
+.pump-compare:focus-within{outline:3px solid var(--lagoon);outline-offset:4px}
