@@ -828,3 +828,45 @@ picture.cp-pic,.hero-media picture{display:contents}
 .equipment-photo-gallery img{display:block;width:100%;height:100%;object-fit:contain}
 .equipment-photo-gallery figcaption{padding:10px 12px;font-size:.85rem;line-height:1.4;color:var(--ink)}
 @media(max-width:640px){.equipment-photo-gallery{grid-template-columns:1fr}.tile.pump-service-photo h3,.tile.pump-service-photo p{margin-left:20px;margin-right:20px}}
+
+/* Gallery framing: show the complete authentic photographs, with no coloured letterbox. */
+.cp-refresh-motion .equipment-photo-gallery{display:block;min-width:0}
+.cp-refresh-motion .equipment-photo-gallery figure{width:min(100%,500px);margin-inline:auto;border:0;overflow:visible;background:transparent}
+.cp-refresh-motion .equipment-photo-gallery picture{display:block;background:transparent;aspect-ratio:auto;max-height:none;overflow:hidden;border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.cp-refresh-motion .equipment-photo-gallery img{display:block;width:100%;height:auto;max-height:none;object-fit:initial;border-radius:inherit}
+.cp-refresh-motion .equipment-photo-gallery figcaption{padding:10px 2px 0;color:var(--muted);background:transparent}
+.cp-refresh-motion .pump-wide-view{border:0;overflow:visible;background:transparent}
+.cp-refresh-motion .pump-wide-view img{width:100%;height:auto;max-height:none;object-fit:initial;background:transparent;border-radius:var(--r-lg);box-shadow:var(--shadow-sm)}
+.cp-refresh-motion .pump-wide-view figcaption{padding:10px 2px 0;background:transparent;color:var(--muted)}
+.cp-refresh-motion .compare-slider.pump-compare{height:auto;aspect-ratio:4/3;width:100%;min-width:0}
+.cp-refresh-motion .pump-compare .compare-after,.cp-refresh-motion .pump-compare .compare-before{object-fit:cover;object-position:center}
+.cp-refresh-motion .tile.pump-service-photo picture{background:transparent}
+@media(max-width:640px){
+  .cp-refresh-motion .equipment-photo-gallery figure{width:100%;max-width:none}
+}
+
+/* Premium responsive motion: finite reveals and tactile feedback, not continuous busy effects. */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes cpHeadingEntrance{from{opacity:.72;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes cpDetailEntrance{from{opacity:.82;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes cpAccentDraw{from{transform:scaleX(.2);opacity:.4}to{transform:scaleX(1);opacity:1}}
+  @keyframes cpPhotoEntrance{from{opacity:.9;transform:scale(.975)}to{opacity:1;transform:scale(1)}}
+  @keyframes cpSubtleSheen{0%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  .cp-refresh-motion .hero-copy h1,.cp-refresh-motion .inner-hero h1{animation:cpHeadingEntrance .62s var(--ease) both}
+  .cp-refresh-motion .hero-copy .hero-text,.cp-refresh-motion .inner-hero-sub{animation:cpDetailEntrance .55s .08s var(--ease) both}
+  .cp-refresh-motion .hero-copy .hero-actions,.cp-refresh-motion .inner-hero-actions{animation:cpDetailEntrance .5s .15s var(--ease) both}
+  .cp-refresh-motion .hero-copy .need-chips{animation:cpDetailEntrance .5s .2s var(--ease) both}
+  .cp-refresh-motion .hero-actions .btn-sun::after,.cp-refresh-motion .inner-hero-actions .btn-sun::after{animation:cpSubtleSheen .95s 1.3s var(--ease) 1 both}
+  .cp-refresh-motion .section-heading.reveal.in h2,.cp-refresh-motion .project.reveal.in .project-copy h2{animation:cpHeadingEntrance .58s var(--ease) both}
+  .cp-refresh-motion .section-heading.reveal.in .eyebrow::before,.cp-refresh-motion .project.reveal.in .eyebrow::before{transform-origin:left;animation:cpAccentDraw .6s var(--ease) both}
+  .cp-refresh-motion .stat.reveal.in .stat-num{animation:cpDetailEntrance .55s var(--ease) both}
+  .cp-refresh-motion .tile.pump-service-photo.reveal.in picture img,.cp-refresh-motion .project.reveal.in .equipment-photo-gallery picture,.cp-refresh-motion .project.reveal.in .pump-wide-view img{animation:cpPhotoEntrance .6s var(--ease) both}
+  .cp-refresh-motion .ba-panel:not([hidden]) .ba-copy{animation:cpDetailEntrance .38s var(--ease) both}
+  .cp-refresh-motion .ba-tab,.cp-refresh-motion .hero-card .opt,.cp-refresh-motion .chip{transition:transform .24s var(--spring),background .2s,border-color .2s,box-shadow .2s,color .2s}
+  .cp-refresh-motion .ba-tab:active,.cp-refresh-motion .hero-card .opt:active,.cp-refresh-motion .chip:active{transform:scale(.97)}
+  .cp-refresh-motion .ba-tab[aria-selected="true"]{box-shadow:0 5px 18px rgba(7,32,59,.20)}
+  @media(hover:hover) and (pointer:fine){
+    .cp-refresh-motion .tile.pump-service-photo picture img{transition:transform .52s var(--ease)}
+    .cp-refresh-motion .tile.pump-service-photo:hover picture img{transform:scale(1.035)}
+  }
+}
