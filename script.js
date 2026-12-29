@@ -320,7 +320,9 @@
     if (!el) {
       el = d.createElement('p'); el.className = 'cp-form-error'; el.setAttribute('role', 'alert');
       el.style.cssText = 'background:#fff4f2;color:#8a1c1c;border:1px solid #f3c2bb;border-radius:10px;padding:.7em 1em;margin:.8em 0;font-weight:600;line-height:1.4';
-      el.innerHTML = 'Sorry, your request didn\u2019t go through. Please check your connection and try again, or call <a href="tel:+19412587529" style="color:inherit">(941) 258-7529</a>.';
+      el.innerHTML = form.getAttribute('data-cp-language') === 'es'
+        ? 'Lo sentimos, no se pudo enviar su solicitud. Revise su conexión e inténtelo de nuevo, o llame al <a href="tel:+19412587529" style="color:inherit">(941) 258-7529</a>.'
+        : 'Sorry, your request didn\u2019t go through. Please check your connection and try again, or call <a href="tel:+19412587529" style="color:inherit">(941) 258-7529</a>.';
       var btn = $('[type=submit]', form);
       if (btn && btn.parentNode) btn.parentNode.insertBefore(el, btn); else form.appendChild(el);
     }
@@ -336,7 +338,7 @@
     if (form._cpSending) return; /* no double POST */
     form._cpSending = 1;
     var btn = $('[type=submit]', form);
-    if (btn) { if (!btn._cpText) btn._cpText = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…'; }
+    if (btn) { if (!btn._cpText) btn._cpText = btn.textContent; btn.disabled = true; btn.textContent = form.getAttribute('data-cp-language') === 'es' ? 'Enviando…' : 'Sending…'; }
     formError(form, false);
     var fd = new FormData(form);
     if (!fd.get('form-name')) fd.set('form-name', info.form);
@@ -360,6 +362,8 @@
         track('form_submit_error', { form_name: info.form, page_path: info.page, reason: err && err.name === 'AbortError' ? 'timeout' : String((err && err.message) || 'network').slice(0, 40) });
       });
   }
+  /* Quick quote uses the existing receipt/confirmation path; no second tracking implementation. */
+  w.CPQuickLead = function (form, e) { sendLead(form, e); };
   /* /cp:lead-tracking */
 
   /* ─── Call / text click tracking ──────────────────────────────────────── */
@@ -387,7 +391,7 @@
       adsConversion(T.leadLabel, { transaction_id: lead.id });
     }
     var nm = store('cp_name'), h = $('.ty-heading', ty);
-    if (nm && h && /^[\w'\- ]{1,30}$/.test(nm)) h.textContent = 'Thank you, ' + nm + '!';
+    if (nm && h && /^[\w'\- ]{1,30}$/.test(nm)) h.textContent = (root.lang === 'es' ? '¡Gracias, ' : 'Thank you, ') + nm + '!';
     setTimeout(function () { confetti(180); }, 450);
   })();
 

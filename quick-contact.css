@@ -1,0 +1,52 @@
+/* Compact, accessible contact controls; no layout changes to the original website. */
+.cp-contact-dock{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:380;width:min(340px,calc(100vw - 36px));pointer-events:none;font-family:var(--f-body,Arial,sans-serif);color:#07203b}
+.cp-contact-dock [hidden],.cp-quote-dialog [hidden]{display:none!important}
+.cp-contact-rail{display:flex;justify-content:flex-end;gap:8px;pointer-events:auto}
+.cp-contact-rail button,.cp-contact-card button,.cp-quote-dialog button{font:inherit;cursor:pointer}
+.cp-contact-primary,.cp-lang-actions button,.cp-contact-lang{border:0;min-height:44px;border-radius:14px;padding:10px 15px;font-weight:800!important;line-height:1.2}
+.cp-contact-primary{background:linear-gradient(135deg,#ffb33f,#ff8f3f);color:#17200b;box-shadow:0 8px 24px -12px #b85500cc}
+.cp-contact-lang,.cp-lang-actions button{background:#07203b;color:#fff;border:1px solid #ffffff45}
+.cp-contact-lang{white-space:nowrap}
+.cp-contact-card{position:relative;background:#fff;border:1px solid #d6e4e9;border-top:4px solid #0d8d91;border-radius:20px;margin-bottom:10px;padding:20px;box-shadow:0 14px 44px #07203b3b;pointer-events:auto}
+.cp-contact-card h2,.cp-quote-dialog h2{font-size:1.45rem;line-height:1.16;margin:8px 28px 8px 0;color:#07203b}
+.cp-contact-card p,.cp-quote-dialog #cp-quick-desc{font-size:.95rem;line-height:1.46;margin:0 0 14px;color:#345063}
+.cp-contact-kicker{font-size:.71rem!important;letter-spacing:.09em;color:#087579!important;font-weight:800!important;margin:0!important}
+.cp-contact-x{position:absolute;right:10px;top:10px;background:#eaf3f5;border:0;color:#07203b;width:42px;height:42px;border-radius:50%;font-size:1.6rem!important;line-height:1;display:grid;place-items:center}
+.cp-lang-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cp-contact-card .cp-contact-primary{width:100%}
+.cp-contact-subtle{border:0;background:transparent;color:#36566c;text-decoration:underline;text-underline-offset:3px;display:block;width:100%;min-height:42px;margin-top:4px}
+.cp-contact-dock button:focus-visible,.cp-quote-dialog button:focus-visible,.cp-quote-dialog input:focus-visible,.cp-quote-dialog select:focus-visible{outline:3px solid #067b84;outline-offset:3px}
+.cp-quote-dialog{position:fixed;inset:0;height:fit-content;padding:0;color:#07203b;background:#fff;width:min(480px,calc(100% - 28px));border:1px solid #d6e4e9;border-radius:24px;margin:auto;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;box-shadow:0 24px 80px #00172588}
+.cp-quote-dialog::backdrop{background:rgba(3,25,44,.66);backdrop-filter:blur(4px)}
+.cp-quote-shell{position:relative;padding:30px;border-top:5px solid #0d8d91}
+.cp-quote-dialog h2{font-size:clamp(1.65rem,5vw,2rem)}
+.cp-quote-dialog form{display:grid;gap:8px}
+.cp-quote-dialog label{font-weight:700;font-size:.9rem;margin-top:4px;display:block}
+.cp-quote-dialog input:not([type=hidden]),.cp-quote-dialog select{width:100%;min-height:48px;padding:11px 12px;border:1px solid #b9ccd5;border-radius:10px;color:#07203b;background:#f8fbfc;font:inherit;font-size:16px}
+.cp-quote-name{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cp-quote-name>div{min-width:0}
+.cp-quote-submit{margin-top:10px;min-height:52px;width:100%}
+.cp-quote-privacy{font-size:.8rem;color:#425766;line-height:1.5;margin:4px 0}
+.cp-quote-privacy a{color:#086d7a;text-decoration:underline}
+.cp-quote-status{margin:4px 0 0;background:#eff7f8;padding:10px;border-radius:8px;font-weight:600;font-size:.9rem}
+@media(max-width:800px){.cp-contact-dock{bottom:calc(88px + env(safe-area-inset-bottom));right:10px;width:min(340px,calc(100vw - 20px))}.cp-contact-card{padding:18px}.cp-quote-shell{padding:24px 18px}.cp-quote-dialog{max-height:calc(100dvh - 24px)}}
+@media(max-width:360px){.cp-contact-dock{width:calc(100vw - 20px)}.cp-quote-name{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cp-contact-dock *,.cp-quote-dialog *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{.cp-contact-dock,.cp-quote-dialog{display:none!important}}
+/* Spanish priority-services overview uses the same palette, authentic assets and type system. */
+.cp-es-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px max(4vw,18px);background:#fff;border-bottom:1px solid #d6e4e9}
+.cp-es-header img{width:clamp(150px,25vw,220px);height:auto}.cp-es-header nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}.cp-es-header nav a{font-weight:700;font-size:.9rem;color:#07203b}
+.cp-es-hero{background:linear-gradient(90deg,#07203bf2 5%,#07203bd9 53%,#07203b42 100%),url(/assets/img/screened-lanai-pool-spa-1400.webp) center/cover;min-height:450px;padding:64px 0 70px;display:flex;align-items:center;color:#fff}
+.cp-es-hero h1{color:#fff;font-size:clamp(2.5rem,6vw,4.7rem);max-width:850px;line-height:1.05;margin:16px 0 20px}
+.cp-es-hero p{max-width:700px;font-size:1.1rem;line-height:1.6}.cp-es-hero .cp-contact-kicker{color:#8ff0e3!important}
+.cp-es-hero .cp-contact-primary{display:inline-flex;margin-top:20px;min-height:52px;align-items:center}
+.cp-es-trust{background:#edf9f8;padding:20px 0;color:#07203b;font-weight:700}.cp-es-trust .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cp-es-section{padding:60px 0}.cp-es-section h2{font-size:clamp(1.9rem,4vw,3rem);margin:10px 0 18px}
+.cp-es-services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.cp-es-service{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;border:1px solid #d6e4e9;box-shadow:0 8px 24px #07203b12;background:#fff;scroll-margin-top:25px}
+.cp-es-service img{width:100%;aspect-ratio:16/10;object-fit:cover}.cp-es-service>div{padding:22px;display:flex;flex-direction:column;flex:1}.cp-es-service h3{font-size:1.45rem;line-height:1.2;margin:0 0 12px}.cp-es-service p{margin:0 0 18px;color:#345063}.cp-es-service button{margin-top:auto}
+.cp-es-faq{background:#f2f8f8}.cp-es-faq details{border:1px solid #d6e4e9;border-radius:12px;background:#fff;padding:18px 22px;margin:12px 0}.cp-es-faq summary{cursor:pointer;font-weight:800;color:#07203b}.cp-es-faq details p{margin:10px 0 0}
+.cp-es-footer{background:#07203b;color:#fff;padding:38px 0 130px}.cp-es-footer a{color:#a3f3ec;text-decoration:underline}.cp-es-footer p{margin:8px 0}
+.cp-es-confirm{min-height:60vh;display:grid;place-items:center;text-align:center;padding:70px 20px;background:#eef9f8}.cp-es-confirm-inner{max-width:650px}.cp-es-confirm h1{color:#07203b;margin:10px 0;font-size:clamp(2.4rem,6vw,4rem)}.cp-es-confirm p{font-size:1.1rem}.cp-es-confirm .cp-contact-primary{display:inline-block;margin-top:20px}
+@media(max-width:850px){.cp-es-services{grid-template-columns:1fr}.cp-es-hero{padding:54px 0;min-height:390px;background-position:65% center}.cp-es-header nav a{font-size:.8rem}.cp-es-footer{padding-bottom:145px}}
+
+.cp-full-estimate-link{margin:12px 0 0;font-size:.94rem;color:#fff}.cp-full-estimate-link a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700}
