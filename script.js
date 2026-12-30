@@ -328,6 +328,17 @@
     }
     el.hidden = false;
   }
+  /* Which page and ad campaign brought this visit. Kept in this tab only; a new ad click replaces it. Click IDs are never kept or sent. */
+  (function () {
+    var q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    var name = (q.get('utm_campaign') || '').replace(/[^\w &+|()-]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80);
+    var ad = name || (['gclid', 'gbraid', 'wbraid'].some(function (k) { return q.has(k); }) ? 'Google Ads (campaign not named in the link)' : '');
+    if (ad || !store('cp_source')) store('cp_source', JSON.stringify({ page: location.pathname.slice(0, 120), ad: ad }));
+  })();
+  function sourceNote(page) {
+    var s = {}; try { s = JSON.parse(store('cp_source') || '{}') || {}; } catch (e) {}
+    return 'Sent from page: ' + page + '\nArrived on page: ' + (s.page || page) + '\nAd campaign: ' + (s.ad || 'none detected');
+  }
   /* Send to Netlify in the background. Only a 2xx answer counts: then /thank-you records the lead once. */
   function sendLead(form, e) {
     var info = leadInfo(form);
@@ -343,6 +354,8 @@
     var fd = new FormData(form);
     if (!fd.get('form-name')) fd.set('form-name', info.form);
     var honeypot = !!fd.get('bot-field');
+    /* Added to the message, which every form already registers with Netlify, so it shows in the notification email. */
+    fd.set('message', [String(fd.get('message') || '').trim(), sourceNote(info.page)].filter(Boolean).join('\n\n'));
     var ctl = w.AbortController ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
     w.fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
