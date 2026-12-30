@@ -50,3 +50,39 @@
 @media(max-width:850px){.cp-es-services{grid-template-columns:1fr}.cp-es-hero{padding:54px 0;min-height:390px;background-position:65% center}.cp-es-header nav a{font-size:.8rem}.cp-es-footer{padding-bottom:145px}}
 
 .cp-full-estimate-link{margin:12px 0 0;font-size:.94rem;color:#fff}.cp-full-estimate-link a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+
+/* First-visit quote is in the document flow, never a blocking overlay. */
+.cp-quote-intro{position:relative;inset:auto;width:min(1180px,calc(100% - 32px));max-width:none;max-height:none;overflow:visible;margin:16px auto;background:#fff;box-shadow:0 10px 34px #07203b24;z-index:1}
+.cp-quote-intro .cp-quote-shell{padding:20px 24px 18px;border-radius:24px}
+.cp-quote-intro h2{margin:7px 44px 4px 0;font-size:clamp(1.5rem,3vw,2rem)}
+.cp-quote-intro #cp-quick-desc{margin-bottom:10px}
+.cp-inline-languages{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.cp-inline-languages span{font-size:.8rem;font-weight:800;color:#345063}
+.cp-inline-languages button{min-height:44px;padding:6px 14px;font-size:.9rem;border-radius:12px;border:1px solid #c7dce2;background:#eff7f8;color:#07203b;font-weight:800}
+.cp-quote-intro form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 12px;align-items:end}
+.cp-quote-intro .cp-quote-name{grid-column:span 2;grid-row:1/3}
+.cp-quote-intro label[for=cp-email]{grid-column:3;grid-row:1}
+.cp-quote-intro #cp-email{grid-column:3;grid-row:2}
+.cp-quote-intro label[for=cp-phone]{grid-column:4;grid-row:1}
+.cp-quote-intro #cp-phone{grid-column:4;grid-row:2}
+.cp-quote-intro label[for=cp-service]{grid-column:1/3;grid-row:3}
+.cp-quote-intro #cp-service{grid-column:1/3;grid-row:4}
+.cp-quote-intro .cp-quote-submit{grid-column:3/5;grid-row:4;margin-top:0}
+.cp-quote-intro .cp-quote-privacy,.cp-quote-intro .cp-quote-status{grid-column:1/-1}
+@media(max-width:760px){
+.cp-quote-intro{width:calc(100% - 20px);margin:12px auto}
+.cp-quote-intro .cp-quote-shell{padding:15px 14px}
+.cp-quote-intro h2{font-size:1.5rem}
+.cp-quote-intro #cp-quick-desc{font-size:.88rem;line-height:1.3;margin:0 0 5px}
+.cp-quote-intro form{display:grid;grid-template-columns:1fr;gap:4px}
+.cp-quote-intro form>*{grid-column:auto!important;grid-row:auto!important}
+.cp-quote-intro .cp-quote-name{grid-template-columns:1fr 1fr}
+.cp-quote-intro label{font-size:.84rem;margin-top:3px}
+.cp-quote-intro input:not([type=hidden]),.cp-quote-intro select{min-height:44px;padding:8px 10px}
+.cp-quote-intro .cp-quote-submit{min-height:48px;margin-top:6px}
+.cp-quote-intro .cp-quote-privacy{font-size:.74rem;line-height:1.35}
+}
+
+.cp-intro-browse{display:block;margin:6px auto 0;border:0;background:transparent;color:#345063;font:inherit;font-size:.85rem;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.cp-inline-active .cp-contact-rail{visibility:hidden}
+@media(max-width:760px){.cp-intro-browse{min-height:40px;margin-top:2px}}

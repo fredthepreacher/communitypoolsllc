@@ -17,8 +17,8 @@
   var chosen = esPage || preference === 'en' || preference === 'es' || read('cp_language_dismissed', true) === '1';
   if (esPage) { save('cp_locale', 'es'); chosen = true; }
   var words = {
-    en: { lang: 'Language', quote: 'Free quote', langAria: 'Choose your language', heading: 'Welcome to Community Pools', desc: 'Choose the language you prefer.', skip: 'Continue without choosing', teaser: 'Thinking about a pool upgrade?', teaserBody: 'A free estimate is just a few details away.', later: 'Not now', title: 'Get your free quote', sub: 'Tell us what you need. Our team will follow up by email with the next step.', first: 'First name', last: 'Last name', email: 'Email address', phone: 'Phone (optional)', service: 'Which service are you interested in?', choose: 'Choose one service', resurf: 'Pool resurfacing', pump: 'Pool pump installation', heater: 'Electric pool heater installation', submit: 'Request my free quote', consent: 'We use your details to respond to this request. No marketing subscription.', privacy: 'Privacy policy', close: 'Close', preview: 'Review preview only. No inquiry will be sent.', unsupported: 'Please open the full quote form or call us.', invalid: 'Please enter a name, not just spaces.' },
-    es: { lang: 'Idioma', quote: 'Cotización gratis', langAria: 'Elija su idioma', heading: 'Bienvenido a Community Pools', desc: 'Elija el idioma que prefiera.', skip: 'Continuar sin elegir', teaser: '¿Quiere mejorar su piscina?', teaserBody: 'Solicite un presupuesto gratuito en pocos pasos.', later: 'Ahora no', title: 'Solicite una cotización gratis', sub: 'Cuéntenos qué necesita. Nuestro equipo se pondrá en contacto por correo electrónico para indicar el siguiente paso.', first: 'Nombre', last: 'Apellido', email: 'Correo electrónico', phone: 'Teléfono (opcional)', service: '¿Qué servicio le interesa?', choose: 'Elija un servicio', resurf: 'Renovación del revestimiento de la piscina', pump: 'Instalación de bomba de piscina', heater: 'Instalación de calentador eléctrico (bomba de calor)', submit: 'Solicitar mi cotización gratis', consent: 'Usamos sus datos para responder a esta solicitud. No le inscribimos en listas de publicidad.', privacy: 'Política de privacidad (en inglés)', close: 'Cerrar', preview: 'Vista previa de revisión. No se enviará ninguna solicitud.', unsupported: 'Use el formulario completo o llámenos.', invalid: 'Escriba un nombre; no use solo espacios.' }
+    en: { lang: 'Language', quote: 'Free quote', langAria: 'Choose your language', heading: 'Welcome to Community Pools', desc: 'Choose the language you prefer.', skip: 'Continue without choosing', teaser: 'Thinking about a pool upgrade?', teaserBody: 'A free estimate is just a few details away.', later: 'Not now', title: 'Get your free quote', sub: 'Welcome! Tell us how we can help with your pool. Add your phone number for easier contact (recommended), or we can follow up by email.', first: 'First name', last: 'Last name', email: 'Email address', phone: 'Phone (optional, recommended)', service: 'Which service are you interested in?', choose: 'Choose one service', resurf: 'Pool resurfacing', pump: 'Pool pump installation', heater: 'Electric pool heater installation', submit: 'Request my free quote', consent: 'We use your details to respond to this request. No marketing subscription.', privacy: 'Privacy policy', close: 'Close', preview: 'Review preview only. No inquiry will be sent.', unsupported: 'Please open the full quote form or call us.', invalid: 'Please enter a name, not just spaces.' },
+    es: { lang: 'Idioma', quote: 'Cotización gratis', langAria: 'Elija su idioma', heading: 'Bienvenido a Community Pools', desc: 'Elija el idioma que prefiera.', skip: 'Continuar sin elegir', teaser: '¿Quiere mejorar su piscina?', teaserBody: 'Solicite un presupuesto gratuito en pocos pasos.', later: 'Ahora no', title: 'Solicite una cotización gratis', sub: '¡Bienvenido! Cuéntenos cómo podemos ayudarle con su piscina. Añada su teléfono para facilitar el contacto (recomendado), o le responderemos por correo electrónico.', first: 'Nombre', last: 'Apellido', email: 'Correo electrónico', phone: 'Teléfono (opcional, recomendado)', service: '¿Qué servicio le interesa?', choose: 'Elija un servicio', resurf: 'Renovación del revestimiento de la piscina', pump: 'Instalación de bomba de piscina', heater: 'Instalación de calentador eléctrico (bomba de calor)', submit: 'Solicitar mi cotización gratis', consent: 'Usamos sus datos para responder a esta solicitud. No le inscribimos en listas de publicidad.', privacy: 'Política de privacidad (en inglés)', close: 'Cerrar', preview: 'Vista previa de revisión. No se enviará ninguna solicitud.', unsupported: 'Use el formulario completo o llámenos.', invalid: 'Escriba un nombre; no use solo espacios.' }
   };
   var t = words[lang], dock = d.createElement('aside');
   dock.className = 'cp-contact-dock'; dock.setAttribute('aria-label', lang === 'es' ? 'Opciones de contacto' : 'Contact options'); dock.lang = lang;
@@ -39,20 +39,24 @@
       '<label for="cp-phone">'+t.phone+'</label><input id="cp-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="40">'+
       '<label for="cp-service">'+t.service+' *</label><select id="cp-service" name="service" required><option value="">'+t.choose+'</option><option value="pool-resurfacing">'+t.resurf+'</option><option value="equipment-upgrade">'+t.pump+'</option><option value="heat-pump">'+t.heater+'</option></select>'+
       '<button class="cp-contact-primary cp-quote-submit" type="submit">'+t.submit+' →</button><p class="cp-quote-privacy">'+t.consent+' <a href="/privacy" target="_blank" rel="noopener">'+t.privacy+'</a>.</p><p class="cp-quote-status" role="status" hidden></p></form></div>';
+  var browse = d.createElement('button');browse.type='button';browse.className='cp-intro-browse';browse.hidden=true;browse.setAttribute('data-cp-close','');browse.textContent=lang==='es'?'Continuar al sitio ↓':'Continue browsing ↓';dialog.querySelector('.cp-quote-shell').appendChild(browse);
+  var localeControls = d.createElement('div');localeControls.className='cp-inline-languages';localeControls.hidden=true;localeControls.setAttribute('aria-label',t.langAria);localeControls.innerHTML='<span>'+t.lang+'</span><button type="button" lang="en" data-locale="en">English</button><button type="button" lang="es" data-locale="es">Español</button>';dialog.querySelector('.cp-quote-shell').insertBefore(localeControls,dialog.querySelector('#cp-quick-title'));
   d.body.appendChild(dialog);
   var form = dialog.querySelector('form'), first = form.querySelector('#cp-first'), last = form.querySelector('#cp-last'), service = form.querySelector('#cp-service'), status = form.querySelector('.cp-quote-status');
+  var introObserver, introOpen = false, immediate = /^\/(?:index\.html|services\/pool-(?:resurfacing|equipment-repair|heater-installation)(?:\.html)?\/?|es\/?|lp\/pool-(?:resurfacing|repair)(?:\.html)?\/?)?$/.test(path);
   var quoteTimer, opener, quoteDismissed = read('cp_quick_snooze', true) === '1', dialogOpen = false;
   function hideLanguage(dismiss) {
     languagePanel.hidden = true; languageBtn.setAttribute('aria-expanded','false');
     if (dismiss) { chosen = true; save('cp_language_dismissed','1',true); }
   }
   function showLanguage() {
+    if(introOpen) dismissIntro(false);
     quotePanel.hidden = true; languagePanel.hidden = false; languageBtn.setAttribute('aria-expanded','true');
   }
   function hideQuote(dismiss) { quotePanel.hidden = true; if(dismiss){quoteDismissed=true;save('cp_quick_snooze','1',true);} }
   function scheduleQuote() {
     clearTimeout(quoteTimer);
-    if (quoteDismissed || !chosen || esPage) return;
+    if (quoteDismissed || !chosen || esPage || immediate) return;
     quoteTimer = setTimeout(function () {
       // No interruption while a visitor is filling an existing quote or another form.
       var focused = d.activeElement;
@@ -74,11 +78,30 @@
       location.assign('/es/'+(carry.toString()?'?'+carry.toString():'')+anchor);return;
     }
     if(value==='en' && (esPage || lang==='es')){ location.assign(esPage?'/'+location.search:location.href);return; }
+    if(introOpen) dialog.querySelector('.cp-inline-languages').hidden = false;
     scheduleQuote();
+  }
+  function preselect(button) {
+    if(button && button.dataset.service && Array.from(service.options).some(function(o){return o.value===button.dataset.service;})) service.value=button.dataset.service;
+    else if(!service.value){if(/heater|heat-pump/.test(path)||location.hash==='#calentador')service.value='heat-pump'; if(/resurfac/.test(path)||location.hash==='#revestimiento')service.value='pool-resurfacing'; if(/variable-speed-pumps|pool-equipment-repair/.test(path)||location.hash==='#bomba')service.value='equipment-upgrade';}
+  }
+  function showIntro() {
+    var main=d.querySelector('main');if(!main)return;
+    introOpen=true;dialog.classList.add('cp-quote-intro');dialog.setAttribute('open','');dialog.setAttribute('aria-modal','false');
+    dialog.querySelector('.cp-inline-languages').hidden=false;browse.hidden=false;main.prepend(dialog);preselect();dock.classList.add('cp-inline-active');
+    hideLanguage(false);hideQuote(false);
+    if('IntersectionObserver' in w){introObserver=new IntersectionObserver(function(entries){if(introOpen)dock.classList.toggle('cp-inline-active',entries[0].isIntersecting);});introObserver.observe(dialog);}
+    if(!live&&!local){status.hidden=false;status.textContent=t.preview;}
+  }
+  function dismissIntro(dismiss) {
+    if(!introOpen)return;introOpen=false;if(introObserver){introObserver.disconnect();introObserver=null;}dialog.removeAttribute('open');dialog.removeAttribute('aria-modal');dialog.classList.remove('cp-quote-intro');d.body.appendChild(dialog);
+    dialog.querySelector('.cp-inline-languages').hidden=true;browse.hidden=true;dock.classList.remove('cp-inline-active');
+    if(dismiss){hideQuote(true);dock.querySelector('.cp-contact-rail [data-cp-quick-open]').focus({preventScroll:true});}
   }
   function openQuote(button) {
     if (typeof dialog.showModal !== 'function' || typeof w.CPQuickLead !== 'function') { location.assign('/#quote'); return; }
     opener=button||d.activeElement;hideLanguage(false);hideQuote(false);clearTimeout(quoteTimer);
+    if(introOpen) dismissIntro(false);
     if(dialog.open) return;
     dialogOpen=true;dialog.showModal();first.focus({preventScroll:true});
     if(button && button.dataset.service && Array.from(service.options).some(function(o){return o.value===button.dataset.service;})) service.value=button.dataset.service;
@@ -89,7 +112,7 @@
     }
     if(!live&&!local){status.hidden=false;status.textContent=t.preview;}
   }
-  function closeQuote(){if(dialog.open)dialog.close();}
+  function closeQuote(){if(introOpen){dismissIntro(true);return;}if(dialog.open)dialog.close();}
   dialog.addEventListener('close',function(){dialogOpen=false; if(opener&&d.contains(opener)&&!opener.closest('[hidden]'))opener.focus();else dock.querySelector('.cp-contact-rail [data-cp-quick-open]').focus();hideQuote(true);});
   dialog.addEventListener('click',function(e){if(e.target===dialog)closeQuote();});
   d.addEventListener('click',function(e){
@@ -101,7 +124,7 @@
     if(b.hasAttribute('data-cp-quick-open')){if(b.tagName==='A')e.preventDefault();openQuote(b);}
     if(b.hasAttribute('data-cp-close'))closeQuote();
   });
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dialogOpen&&!languagePanel.hidden){hideLanguage(true);languageBtn.focus();scheduleQuote();} else if(e.key==='Escape'&&!dialogOpen&&!quotePanel.hidden)hideQuote(true);});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&introOpen){dismissIntro(true);}else if(e.key==='Escape'&&!dialogOpen&&!languagePanel.hidden){hideLanguage(true);languageBtn.focus();scheduleQuote();} else if(e.key==='Escape'&&!dialogOpen&&!quotePanel.hidden)hideQuote(true);});
   [first,last].forEach(function(input){input.addEventListener('input',function(){input.setCustomValidity('');});});
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -115,7 +138,8 @@
     form.querySelector('[name=message]').value='Quick quote: '+services[service.value]+'. Preferred language: '+(lang==='es'?'Spanish':'English')+'.';
     w.CPQuickLead(form,e);
   });
-  if(!chosen) { showLanguage(); }
+  if(immediate&&!quoteDismissed) showIntro();
+  else if(!chosen) { showLanguage(); }
   else scheduleQuote();
   // Direct visits to a translated section remain fully usable without a forced prompt.
 })();
