@@ -60,7 +60,7 @@ with sync_playwright() as pw:
         p.locator('.inner-hero-actions [data-cp-quick-open]').click()
         check(p.locator('#cp-quick-quote').evaluate('(el)=>el.open'),'Hero quick dialog opens from '+route)
         check(p.locator('#cp-service').input_value()==expected,'Correct editable service preselection on '+route)
-        check(p.locator('#cp-service option').count()==4,'Exactly three service choices plus placeholder')
+        check(p.locator('#cp-service option').count()==5,'Exactly four service choices plus placeholder')
         check(p.locator('#cp-first').get_attribute('required') is not None and p.locator('#cp-last').get_attribute('required') is not None,'Separate required first and last names')
         check(p.locator('#cp-email').get_attribute('required') is not None and p.locator('#cp-phone').get_attribute('required') is None,'Email required; phone optional')
         p.keyboard.press('Escape')
